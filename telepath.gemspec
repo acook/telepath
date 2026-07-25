@@ -26,10 +26,10 @@ Gem::Specification.new do |spec|
   spec.add_dependency 'clamp'
 
   # development
-  spec.add_development_dependency 'bundler', '~> 1.3'
+  spec.add_development_dependency 'bundler'
   spec.add_development_dependency 'rake'
 
   # testing
-  spec.add_development_dependency 'rspec', '~> 2'
+  spec.add_development_dependency 'rspec'
   spec.add_development_dependency 'open4'
 end
