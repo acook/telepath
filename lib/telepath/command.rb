@@ -39,7 +39,7 @@ module Telepath
     end
 
     class Add < Command
-      parameter '[ITEM] ...', 'item to add', attribute_name: 'items'
+      parameter '[ITEM] ...', 'space-separated item(s) to add', attribute_name: 'items'
 
       option %w{-t --timeout}, 'TIMEOUT', 'How long to wait for stdin (in seconds).',
         environment_variable: 'TELEPATH_TIMEOUT', default: 1
@@ -125,7 +125,7 @@ module Telepath
       subcommand ['?', 'lookup'], 'Look up item by pattern', Lookup
       subcommand ['$', 'last'], 'Get most recent item', Last
       subcommand ['@', 'index'], 'Get item from (reverse) index', Index
-      subcommand ['list'], 'List known containers and contents', List
+      subcommand ['list'], 'List known containers or contents', List
     end
   end
 end
