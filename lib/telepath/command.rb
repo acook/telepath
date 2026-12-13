@@ -78,7 +78,7 @@ module Telepath
     end
 
     class Lookup < Command
-      parameter '[PATTERN]', 'pattern to find'
+      parameter '[PATTERN]', 'show first entry matching pattern'
 
       def execute
         data_out handler.lookup(pattern),
@@ -122,7 +122,7 @@ module Telepath
 
     class Main < Command
       subcommand ['+', 'add'], 'Add item', Add
-      subcommand ['?', 'lookup'], 'Look up item by pattern', Lookup
+      subcommand ['?', 'lookup'], 'Find item by pattern', Lookup
       subcommand ['$', 'last'], 'Get most recent item', Last
       subcommand ['@', 'index'], 'Get item from (reverse) index', Index
       subcommand ['list'], 'List known containers or contents', List

@@ -13,18 +13,20 @@ module Telepath
 
     def last count = nil
       with_store 'stack' do |container|
-        if count.nil? then
-          container.last
-        else
-          container.last count
-        end
+        rev_array container.last count || 1
       end
     end
 
     def lookup pattern
       with_store 'stack' do |container|
-        container.find do |element|
-          /#{pattern}/ =~ element.to_s
+        if RUBY_VERSION >= '4.0.0'
+          container.rfind do |element|
+            /#{pattern}/ =~ element.to_s
+          end
+        else
+          container.reverse_each.find do |element|
+            /#{pattern}/ =~ element.to_s
+          end
         end
       end
     end
