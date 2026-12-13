@@ -37,6 +37,14 @@ module Telepath
       end
     end
 
+    def query pattern
+      with_store 'stack' do |container|
+        container.reverse_each.select do |element|
+          /#{pattern}/ =~ element.to_s
+        end
+      end
+    end
+
     def index *indicies
       with_store 'stack' do |container|
         indicies.map do |index|

@@ -98,6 +98,15 @@ module Telepath
       end
     end
 
+    class Query < Command
+      parameter '[PATTERN]', 'show all entries matching pattern'
+
+      def execute
+        data_out handler.query(pattern),
+          "Pattern `#{pattern}' not matched."
+      end
+    end
+
     class Last < Command
       parameter '[COUNT]', 'number of most recent items to get',
         default: 1 do |c|
@@ -136,6 +145,7 @@ module Telepath
       subcommand ['+', 'add'], 'Add item', Add
       subcommand ['^', 'pop'], 'Pop item', Pop
       subcommand ['?', 'lookup'], 'Find item by pattern', Lookup
+      subcommand ['??', 'query'], 'List items by pattern', Query
       subcommand ['$', 'last'], 'Get most recent item', Last
       subcommand ['@', 'index'], 'Get item from (reverse) index', Index
       subcommand ['list'], 'List known containers or contents', List
