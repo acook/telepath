@@ -11,6 +11,12 @@ module Telepath
       end
     end
 
+    def pop count = nil
+      with_store 'stack' do |container|
+        rev_array container.pop count || 1
+      end
+    end
+
     def last count = nil
       with_store 'stack' do |container|
         rev_array container.last count || 1

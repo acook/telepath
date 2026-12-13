@@ -77,6 +77,18 @@ module Telepath
       end
     end
 
+    class Pop < Command
+      parameter '[COUNT]', 'number of most recent items to get',
+        default: 1 do |c|
+          Integer c
+        end
+
+      def execute
+        data_out handler.pop(count),
+          'Telepath is empty, is your storage location configured properly?'
+      end
+    end
+
     class Lookup < Command
       parameter '[PATTERN]', 'show first entry matching pattern'
 
@@ -122,6 +134,7 @@ module Telepath
 
     class Main < Command
       subcommand ['+', 'add'], 'Add item', Add
+      subcommand ['^', 'pop'], 'Pop item', Pop
       subcommand ['?', 'lookup'], 'Find item by pattern', Lookup
       subcommand ['$', 'last'], 'Get most recent item', Last
       subcommand ['@', 'index'], 'Get item from (reverse) index', Index
