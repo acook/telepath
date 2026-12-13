@@ -26,7 +26,7 @@ Gem::Specification.new do |spec|
   spec.add_dependency 'clamp'
 
   # development
-  spec.add_development_dependency 'bundler'
+  spec.add_development_dependency 'bundler', '>= 2.2.33'
   spec.add_development_dependency 'rake'
 
   # testing
